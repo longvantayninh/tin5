@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÔN TIN HỌC HK I - LỚP 5 (2026-2027)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, #1d4ed8 0%, #0284c7 52%, #06b6d4 100%);
+    }
+
+    .stat-card {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    .option-pill {
+      transition: all 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .option-pill:hover:not(.locked) {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .option-pill.selected:not(.locked) {
+      border-color: #2563eb;
+      background-color: #dbeafe;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+    .option-pill.correct {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+      color: #14532d;
+    }
+    .option-pill.wrong {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+      color: #7f1d1d;
+    }
+    .option-pill.locked {
+      cursor: default;
+    }
+
+    .nav-grid-btn {
+      transition: all 0.14s ease;
+    }
+    .nav-grid-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. HEADER BANNER ==================== -->
+  <header class="hero-banner text-white pt-5 pb-16 sm:pt-6 sm:pb-20 px-4 relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-300/15 blur-2xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="flex justify-between items-center gap-2 mb-3 flex-wrap">
+        <span ondblclick="enableTeacherMode(true)" class="text-xs sm:text-sm font-medium text-sky-100/90 inline-flex items-center gap-1.5 select-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          Hệ thống tự luyện tập trực tuyến
+        </span>
+
+        <div id="teacherTopActions" class="ml-auto hidden items-center gap-2">
+          <button onclick="openEditorModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/30 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold text-white transition shadow-sm" title="Thêm, sửa, xóa câu hỏi hoặc tải file HTML">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
+            <span>Thêm / Sửa đề</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-semibold tracking-wider uppercase mb-2.5 shadow-sm">
+          <span>📱</span>
+          <span id="badgeText">LUYỆN TẬP • TIN HỌC</span>
+        </div>
+        <h1 id="mainTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5 drop-shadow-sm">MÔN TIN HỌC HK I - LỚP 5 (2026-2027)</h1>
+        <p id="subTitle" class="text-sky-50 text-xs sm:text-base font-normal opacity-95">Trung Tâm Tin học Long Vân</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. NỘI DUNG CHÍNH ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 -mt-10 sm:-mt-12 pb-16 relative z-20">
+    <!-- Thống kê gọn + Chuyển tab -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 lg:w-[520px]">
+        <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
+          <div id="statMcqCount" class="text-xl sm:text-2xl font-extrabold text-blue-600">30</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-500">Câu trắc nghiệm</div>
+        </div>
+        <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
+          <div id="statEssayCount" class="text-xl sm:text-2xl font-extrabold text-sky-600">12</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-500">Câu tự luận</div>
+        </div>
+        <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
+          <div id="statProgressCount" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0/30</div>
+          <div id="statProgressLabel" class="text-[11px] sm:text-xs font-medium text-slate-500">Đã trả lời</div>
+        </div>
+      </div>
+
+      <nav aria-label="Chọn phần làm bài" class="flex items-center gap-2.5">
+        <button id="tabMcqBtn" onclick="switchTab('mcq')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm bg-blue-600 text-white">
+          <span>📝</span>
+          <span>Phần 1: Trắc nghiệm</span>
+        </button>
+        <button id="tabEssayBtn" onclick="switchTab('essay')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+          <span>✍️</span>
+          <span>Phần 2: Tự luận</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Thanh điều khiển trên cùng -->
+    <div id="examActionBar" class="sticky top-2 z-30 bg-white/95 backdrop-blur border border-slate-200/90 rounded-2xl shadow-sm px-3 sm:px-4 py-2.5 mb-5 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2">
+        <button onclick="resetMcqQuiz()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <span>Làm lại</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+          <span class="hidden sm:inline">Thí sinh:</span>
+          <input
+            id="studentNameInput"
+            type="text"
+            placeholder="Nhập họ và tên..."
+            oninput="saveStudentName(this.value)"
+            class="w-36 sm:w-48 px-2.5 py-1.5 rounded-lg border border-blue-400/80 bg-white text-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+          />
+        </label>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Đồng hồ đếm ngược -->
+        <div id="timerPill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100/90 border border-slate-200/80 text-xs sm:text-sm font-bold text-slate-800 tabular-nums" title="Thời gian làm bài còn lại">
+          <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="timerDisplay">01 : 00 : 00</span>
+        </div>
+
+        <!-- Phóng to / thu nhỏ chữ -->
+        <button onclick="adjustFontSize(-1)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold" title="Thu nhỏ cỡ chữ">
+          Q-
+        </button>
+        <button onclick="adjustFontSize(1)" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold" title="Phóng to cỡ chữ">
+          Q+
+        </button>
+
+        <!-- Nút đánh dấu câu hiện tại -->
+        <button onclick="flagCurrentQuestion()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-xs sm:text-sm font-semibold text-slate-700 transition" title="Đánh dấu câu hỏi đang xem">
+          <span>⚑</span>
+          <span class="hidden sm:inline">Đánh dấu</span>
+        </button>
+
+        <!-- Nộp bài -->
+        <button id="topSubmitBtn" onclick="submitMcqQuiz()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>Nộp bài</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 4. KHU VỰC PHẦN 1: TRẮC NGHIỆM (2 CỘT) ==================== -->
+    <section id="mcqSection" class="animate-fade-in">
+      <!-- Dòng tiêu đề nhỏ phía trên -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+          <span>📱</span>
+          <span id="subHeaderInfo"> MÔN TIN HỌC HK I - LỚP 5 (2026-2027) • Đã làm: 0/30</span>
+        </div>
+        <span id="mcqPointsBadge" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          30 câu • 10 điểm
+        </span>
+      </div>
+
+      <!-- Hộp kết quả sau khi nộp bài -->
+      <div id="resultSummaryBox" class="hidden mb-5 p-5 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50 to-emerald-50 border border-blue-200 shadow-sm animate-fade-in">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="text-center md:text-left">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold mb-1.5">
+              <span>🎉</span> KẾT QUẢ BÀI LÀM TRẮC NGHIỆM
+            </div>
+            <h3 id="resultScoreTitle" class="text-2xl font-extrabold text-slate-800">
+              Điểm của em: 0 / 10 điểm
+            </h3>
+            <p id="resultFeedbackText" class="text-sm text-slate-600 mt-0.5">
+              Em đã trả lời đúng 0/9 câu hỏi.
+            </p>
+          </div>
+          <button onclick="resetMcqQuiz()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-blue-700 font-bold text-sm border border-blue-200 shadow-sm transition">
+            <span>🔄 Làm lại bài</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bố cục 2 cột: Trái là danh sách câu hỏi, Phải là bảng Danh sách câu hỏi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Cột trái (8/12) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="mcqQuestionsContainer" class="space-y-4"></div>
+
+          <!-- Nút nộp bài cuối trang -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="unansweredWarning" class="text-xs sm:text-sm text-amber-600 font-medium hidden">
+              ⚠️ Em còn một số câu chưa chọn đáp án, vẫn có thể nộp bài hoặc chọn nốt nhé!
+            </div>
+            <div class="flex items-center gap-2.5 ml-auto w-full sm:w-auto justify-end">
+              <button id="resetMcqBottomBtn" onclick="resetMcqQuiz()" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                🔄 Làm lại từ đầu
+              </button>
+              <button id="submitMcqBtn" onclick="submitMcqQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+                <span>Nộp bài &amp; Chấm điểm</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải (4/12): Bảng Danh sách câu hỏi sticky -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-16">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 class="text-sm sm:text-base font-bold text-slate-800">Danh sách câu hỏi</h2>
+              <span id="navAnsweredSummary" class="text-xs font-semibold text-slate-500">0/30 đã chọn</span>
+            </div>
+
+            <!-- Lưới ô số câu hỏi -->
+            <div id="questionNavGrid" class="grid grid-cols-5 gap-2 mb-5"></div>
+
+            <!-- Chú thích trạng thái -->
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-[3px] border border-slate-300 bg-white inline-block shrink-0"></span>
+                <span>Chưa làm</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-[3px] bg-blue-600 inline-block shrink-0"></span>
+                <span>Đã chọn</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-[3px] bg-amber-500 inline-block shrink-0"></span>
+                <span>Đánh dấu</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-[3px] bg-emerald-600 inline-block shrink-0"></span>
+                <span>Đúng (sau nộp)</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 5. KHU VỰC PHẦN 2: TỰ LUẬN ==================== -->
+    <section id="essaySection" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Phần 2. Tự luận</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Em hãy nhập câu trả lời của mình vào khung bên dưới, sau đó bấm <strong>"Xem gợi ý đáp án"</strong> để tự đối chiếu nhé!
+          </p>
+        </div>
+        <button id="toggleAllEssayBtn" onclick="toggleAllEssayAnswers()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 transition shrink-0">
+          <span>💡</span>
+          <span id="toggleAllEssayText">Xem tất cả đáp án mẫu</span>
+        </button>
+      </div>
+
+      <div id="essayQuestionsContainer" class="mt-6 space-y-6"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200/80 py-6 px-4 text-center text-xs sm:text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>Trang luyện tập Tin học tương tác • Chúc các em học tốt!</p>
+      <div id="teacherFooterActions" class="hidden items-center gap-4">
+        <button onclick="openEditorModal()" class="text-blue-600 hover:text-blue-700 font-semibold underline underline-offset-4">
+          ⚙️ Chỉnh sửa đề &amp; Xuất file HTML
+        </button>
+        <button onclick="resetSavedBank()" class="text-slate-400 hover:text-red-600 text-xs underline underline-offset-4">
+          Khôi phục đề gốc
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. MODAL QUẢN LÝ / CHỈNH SỬA ĐỀ ==================== -->
+  <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800">Quản lý &amp; Chỉnh sửa bộ đề</h3>
+          <p class="text-xs text-slate-500">Thêm, sửa, xóa câu hỏi trực quan hoặc dán JSON, sau đó bấm <strong>"Tải file index.html"</strong> để đưa lên Netlify.</p>
+        </div>
+        <button onclick="closeEditorModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/70 transition" aria-label="Đóng">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 overflow-y-auto space-y-6 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-blue-50/60 p-4 rounded-2xl border border-blue-100">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Huy hiệu nhỏ trên cùng</label>
+            <input id="editBadgeInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề chính</label>
+            <input id="editTitleInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Phụ đề động viên</label>
+            <input id="editSubtitleInput" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Thời gian làm bài (phút)</label>
+            <input id="editDurationInput" type="number" min="1" max="300" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+          <button id="modalTabVisualBtn" onclick="switchModalMode('visual')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
+            ✏️ Sửa từng câu trực quan
+          </button>
+          <button id="modalTabJsonBtn" onclick="switchModalMode('json')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            📋 Dán / Xuất dữ liệu JSON
+          </button>
+        </div>
+
+        <div id="visualEditorContainer" class="space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">Danh sách câu hỏi Trắc nghiệm</h4>
+              <button onclick="addVisualMcqItem()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                + Thêm câu trắc nghiệm
+              </button>
+            </div>
+            <div id="visualMcqList" class="space-y-4"></div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">Danh sách câu hỏi Tự luận</h4>
+              <button onclick="addVisualEssayItem()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+                + Thêm câu tự luận
+              </button>
+            </div>
+            <div id="visualEssayList" class="space-y-4"></div>
+          </div>
+        </div>
+
+        <div id="jsonEditorContainer" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-600">
+              Sao chép mã JSON hoặc dán bộ đề mới vào đây rồi bấm <strong>"Áp dụng đề mới"</strong>:
+            </p>
+            <button onclick="copyJsonToClipboard()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+              📋 Sao chép JSON
+            </button>
+          </div>
+          <textarea id="jsonTextarea" rows="14" class="w-full p-3.5 rounded-2xl border border-slate-300 font-mono text-xs bg-slate-50 focus:outline-none focus:border-blue-500"></textarea>
+          <p id="jsonErrorMsg" class="text-xs text-red-600 font-semibold hidden"></p>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="exportStandaloneHtml()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition" title="Tải file index.html hoàn chỉnh để kéo thả lên Netlify">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Tải file index.html (đưa lên Netlify)</span>
+        </button>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <button onclick="closeEditorModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">
+            Hủy
+          </button>
+          <button onclick="saveEditorChanges()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+            💾 Áp dụng đề mới
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 z-50 items-center gap-2 px-4 py-3 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xl hidden">
+    <span id="toastText">✅ Đã cập nhật bộ đề thành công!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = "longvan_tinhoc5_hki_2026_2027_mcq30_essay12_v11";
+    const STUDENT_NAME_KEY = "longvan_quiz_student_name";
+
+    const DEFAULT_QUIZ_DATA = {
+            "badge": "LUYỆN TẬP",
+            "title": " MÔN TIN HỌC HK I - LỚP 5 (2026-2027)",
+            "subtitle": "Trung Tâm Tin học Long Vân",
+            "durationMinutes": 60,
+            "mcq": [
+                        {
+                                    "question": "Phần mềm nào dưới đây không giúp em tương tác, thảo luận với các bạn?",
+                                    "options": [
+                                                "Scratch.",
+                                                "Zoom.",
+                                                "Google Meet.",
+                                                "Microsoft Teams."
+                                    ],
+                                    "answer": 0,
+                                    "explanation": "Đáp án đúng là A: Scratch."
+                        },
+                        {
+                                    "question": "Trò chơi mê cung là chương trình được viết bằng phần mềm nào?",
+                                    "options": [
+                                                "Kids Games Learning Science.",
+                                                "Zalo.",
+                                                "Scratch.",
+                                                "YouTube Kids."
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Scratch."
+                        },
+                        {
+                                    "question": "Phát biểu nào sau đây sai?",
+                                    "options": [
+                                                "Khi tìm kiếm thông tin trên Internet, các thông tin phù hợp nhất với từ khoá được xếp ở đầu danh sách kết quả.",
+                                                "Website của Sở Du lịch Hà Nội giúp em tìm kiếm thông tin về các địa điểm tham quan ở Thủ đô.",
+                                                "Em chỉ có thể tìm kiếm thông tin trên Internet.",
+                                                "Thu thập và tìm kiếm thông tin là cần thiết và quan trọng trong giải quyết vấn đề."
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Em chỉ có thể tìm kiếm thông tin trên Internet."
+                        },
+                        {
+                                    "question": "Muốn tìm kiếm thông tin liên quan đến giáo dục trên website báo Thiếu niên Tiền phong và Nhi đồng em nên tìm ở chủ đề nào?",
+                                    "options": [
+                                                "Chuyển động.",
+                                                "Cẩm nang.",
+                                                "Học đường.",
+                                                "Giải trí."
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Học đường."
+                        },
+                        {
+                                    "question": "Khi tìm kiếm thông tin, em nên lựa chọn thông tin như thế nào?",
+                                    "options": [
+                                                "Chọn thông tin bất kì.",
+                                                "Chọn thông tin phù hợp và đáng tin cậy.",
+                                                "Chọn thông tin có hình ảnh đẹp nhất.",
+                                                "Chọn thông tin xuất hiện cuối cùng."
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Chọn thông tin phù hợp và đáng tin cậy."
+                        },
+                        {
+                                    "question": "Đâu là một ví dụ về công cụ tìm kiếm trên Internet?",
+                                    "options": [
+                                                "PowerPoint",
+                                                "Word",
+                                                "Paint",
+                                                "Google"
+                                    ],
+                                    "answer": 3,
+                                    "explanation": "Đáp án đúng là D: Google"
+                        },
+                        {
+                                    "question": "Để đặt lại (đổi tên) tên thư mục, em dùng lệnh nào sau đây?",
+                                    "options": [
+                                                "Rename.",
+                                                "Delete.",
+                                                "Change.",
+                                                "Copy."
+                                    ],
+                                    "answer": 0,
+                                    "explanation": "Đáp án đúng là A: Rename."
+                        },
+                        {
+                                    "question": "Công cụ tìm kiếm trên máy tính được cung cấp trong cửa sổ phần mềm nào?",
+                                    "options": [
+                                                "Settings.",
+                                                "Cortana.",
+                                                "File Explorer.",
+                                                "Get Help."
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: File Explorer."
+                        },
+                        {
+                                    "question": "Khi sử dụng hình ảnh tìm được trên Internet, em nên làm gì?",
+                                    "options": [
+                                                "Sử dụng tùy ý",
+                                                "Kiểm tra quyền sử dụng và ghi nguồn khi cần",
+                                                "Xóa tên tác giả",
+                                                "Nhận hình ảnh đó là của mình"
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Kiểm tra quyền sử dụng và ghi nguồn khi cần"
+                        },
+                        {
+                                    "question": "Để trình bày chữ đậm trong văn bản, em sử dụng nút lệnh nào?",
+                                    "options": [
+                                                "Italic (I)",
+                                                "Save",
+                                                "Underline (U)",
+                                                "Bold (B)"
+                                    ],
+                                    "answer": 3,
+                                    "explanation": "Đáp án đúng là D: Bold (B)"
+                        },
+                        {
+                                    "question": "Phần mềm nào giúp em soạn thảo văn bản?",
+                                    "options": [
+                                                "Paint",
+                                                "Calculator",
+                                                "Microsoft Word",
+                                                "Camera"
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Microsoft Word"
+                        },
+                        {
+                                    "question": "Khi sử dụng máy tính để học tập, em nên làm gì?",
+                                    "options": [
+                                                "Truy cập mọi trang web không cần kiểm tra",
+                                                "Chỉ sử dụng máy tính để chơi game",
+                                                "Sử dụng máy tính đúng mục đích và hợp lí",
+                                                "Chia sẻ mọi thông tin cá nhân lên mạng"
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Sử dụng máy tính đúng mục đích và hợp lí"
+                        },
+                        {
+                                    "question": "Để truy cập website, em cần sử dụng phần mềm nào?",
+                                    "options": [
+                                                "Phần mềm máy tính",
+                                                "Trình duyệt web",
+                                                "Phần mềm vẽ",
+                                                "Phần mềm máy tính bỏ túi"
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Trình duyệt web"
+                        },
+                        {
+                                    "question": "Khi tìm thấy thông tin trên website, em nên làm gì?",
+                                    "options": [
+                                                "Tin tưởng tất cả thông tin",
+                                                "Kiểm tra nguồn và độ tin cậy của thông tin",
+                                                "Chia sẻ ngay cho mọi người",
+                                                "Không cần đọc nội dung"
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Kiểm tra nguồn và độ tin cậy của thông tin"
+                        },
+                        {
+                                    "question": "Khi tìm kiếm thông tin trên mạng thông tin nào đáng tin cậy?",
+                                    "options": [
+                                                "Trang thông tin của cơ quan, tổ chức uy tín",
+                                                "Trang web không rõ nguồn gốc",
+                                                "Những lời đồn trên mạng",
+                                                "Những bài viết không có tác giả"
+                                    ],
+                                    "answer": 0,
+                                    "explanation": "Đáp án đúng là A: Trang thông tin của cơ quan, tổ chức uy tín"
+                        },
+                        {
+                                    "question": "Nếu tìm kiếm nhưng chưa có kết quả phù hợp, em nên làm gì?",
+                                    "options": [
+                                                "Thay đổi hoặc bổ sung từ khóa tìm kiếm",
+                                                "Ngừng tìm kiếm ngay",
+                                                "Tắt máy tính",
+                                                "Xóa trình duyệt web"
+                                    ],
+                                    "answer": 0,
+                                    "explanation": "Đáp án đúng là A: Thay đổi hoặc bổ sung từ khóa tìm kiếm"
+                        },
+                        {
+                                    "question": "Thư mục là nơi dùng để làm gì?",
+                                    "options": [
+                                                "Chỉ lưu hình ảnh",
+                                                "Chỉ chứa video",
+                                                "Chỉ lưu âm thanh",
+                                                "Chứa các tệp và thư mục con"
+                                    ],
+                                    "answer": 3,
+                                    "explanation": "Đáp án đúng là D: Chứa các tệp và thư mục con"
+                        },
+                        {
+                                    "question": "Để tìm tệp bài tập môn Tin học nhanh hơn, em nên làm gì?",
+                                    "options": [
+                                                "Đổi tên tệp liên tục",
+                                                "Lưu tệp vào nhiều nơi khác nhau",
+                                                "Xóa các thư mục",
+                                                "Lưu tệp vào thư mục Tin học"
+                                    ],
+                                    "answer": 3,
+                                    "explanation": "Đáp án đúng là D: Lưu tệp vào thư mục Tin học"
+                        },
+                        {
+                                    "question": "Hành vi nào sau đây vi phạm bản quyền?",
+                                    "options": [
+                                                "Tự vẽ một bức tranh",
+                                                "Sao chép bài viết của người khác và nhận là của mình",
+                                                "Ghi tên tác giả khi trích dẫn",
+                                                "Xin phép trước khi sử dụng tài liệu"
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Sao chép bài viết của người khác và nhận là của mình"
+                        },
+                        {
+                                    "question": "Khi bố trí hình ảnh trong văn bản, em nên chọn cách bố trí như thế nào?",
+                                    "options": [
+                                                "Để hình ảnh che hết nội dung văn bản",
+                                                "Đặt hình ảnh tùy ý, không cần sắp xếp",
+                                                "Bố trí hình ảnh hợp lí, phù hợp với nội dung văn bản",
+                                                "Chèn thật nhiều hình ảnh vào một trang"
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Bố trí hình ảnh hợp lí, phù hợp với nội dung văn bản"
+                        },
+                        {
+                                    "question": "Phần mềm luyện gõ bàn phím giúp em điều gì?",
+                                    "options": [
+                                                "Chia sẻ thông tin sinh động, hấp dẫn.",
+                                                "Gõ phím nhanh và đúng cách.",
+                                                "Tìm hiểu thế giới tự nhiên.",
+                                                "Thiết kế album ảnh."
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Gõ phím nhanh và đúng cách."
+                        },
+                        {
+                                    "question": "Để dịch những từ tiếng Anh mà em chưa biết, em có thể sử dụng phần mềm nào?",
+                                    "options": [
+                                                "Kids Games Learning Science",
+                                                "Microsoft Teams",
+                                                "Google Translate",
+                                                "Scratch"
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Google Translate"
+                        },
+                        {
+                                    "question": "Hoạt động \"xem video, nghe nhạc, chơi trò chơi\" trên máy tính thuộc nhóm ứng dụng nào?",
+                                    "options": [
+                                                "Học tập",
+                                                "Giải trí",
+                                                "Trao đổi thông tin",
+                                                "Tạo ra sản phẩm số"
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Giải trí"
+                        },
+                        {
+                                    "question": "Các phần mềm như Zoom, Google Meet, Microsoft Teams thường được sử dụng để làm gì?",
+                                    "options": [
+                                                "Học tập, hỗ trợ và thảo luận với bạn bè.",
+                                                "Chơi các trò chơi điện tử.",
+                                                "Soạn thảo văn bản.",
+                                                "Tìm hiểu về lịch sử, văn hóa."
+                                    ],
+                                    "answer": 0,
+                                    "explanation": "Đáp án đúng là A: Học tập, hỗ trợ và thảo luận với bạn bè."
+                        },
+                        {
+                                    "question": "Phần mềm Scratch được nhắc đến trong bài với mục đích gì?",
+                                    "options": [
+                                                "Xem phim, nghe nhạc.",
+                                                "Dịch từ tiếng Anh.",
+                                                "Viết chương trình trò chơi",
+                                                "Gửi thư điện tử"
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Viết chương trình trò chơi"
+                        },
+                        {
+                                    "question": "Theo bài học, thông tin lưu trên máy tính có thể được chia sẻ bằng những cách nào?",
+                                    "options": [
+                                                "Chỉ có thể chia sẻ bằng cách gửi thư điện tử.",
+                                                "Chỉ có thể chia sẻ qua mạng xã hội.",
+                                                "Bằng cách sao chép qua thiết bị lưu trữ di động hoặc gửi qua mạng.",
+                                                "Chỉ có thể chia sẻ khi dùng chung một máy tính."
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Bằng cách sao chép qua thiết bị lưu trữ di động hoặc gửi qua mạng."
+                        },
+                        {
+                                    "question": "Theo em, thu thập và tìm kiếm thông tin có vai trò như thế nào?",
+                                    "options": [
+                                                "Không cần thiết trong cuộc sống.",
+                                                "Chỉ cần thiết khi học tập.",
+                                                "Là việc làm cần thiết và quan trọng để giải quyết vấn đề tốt hơn.",
+                                                "Chỉ dành cho người lớn."
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Là việc làm cần thiết và quan trọng để giải quyết vấn đề tốt hơn."
+                        },
+                        {
+                                    "question": "Hành động nào sau đây được coi là vi phạm quyền riêng tư và bản quyền?",
+                                    "options": [
+                                                "Xin phép tác giả trước khi sử dụng bài viết của họ.",
+                                                "Tự ý sao chép tệp của bạn bè khi chưa được sự đồng ý.",
+                                                "Tôn trọng tính riêng tư của người khác.",
+                                                "Trích dẫn nguồn khi sử dụng thông tin."
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Tự ý sao chép tệp của bạn bè khi chưa được sự đồng ý."
+                        },
+                        {
+                                    "question": "Khi định dạng kí tự, em có thể thay đổi những yếu tố nào sau đây?",
+                                    "options": [
+                                                "Chỉ thay đổi được phông chữ.",
+                                                "Chỉ thay đổi được màu sắc.",
+                                                "Phông chữ, kiểu chữ, kích thước và màu sắc cho chữ.",
+                                                "Không thể thay đổi được gì."
+                                    ],
+                                    "answer": 2,
+                                    "explanation": "Đáp án đúng là C: Phông chữ, kiểu chữ, kích thước và màu sắc cho chữ."
+                        },
+                        {
+                                    "question": "Phát biểu nào sau đây là đúng về việc sắp xếp tệp và thư mục?",
+                                    "options": [
+                                                "Chỉ nên sắp xếp khi máy tính bị đầy bộ nhớ.",
+                                                "Sắp xếp hợp lí giúp việc tìm kiếm dễ dàng và tiết kiệm thời gian.",
+                                                "Càng để nhiều tệp trong một thư mục thì càng dễ tìm.",
+                                                "Chỉ những người làm việc chuyên nghiệp mới cần sắp xếp tệp."
+                                    ],
+                                    "answer": 1,
+                                    "explanation": "Đáp án đúng là B: Sắp xếp hợp lí giúp việc tìm kiếm dễ dàng và tiết kiệm thời gian."
+                        }
+            ],
+            "essay": [
+                        {
+                                    "question": "Máy tính có thể giúp em thực hiện những công việc gì trong học tập?",
+                                    "sampleAnswer": "- Soạn thảo văn bản.\n- Tìm kiếm thông tin trên Internet.\n- Học trực tuyến.\n- Làm bài trình chiếu."
+                        },
+                        {
+                                    "question": "Vì sao chúng ta cần tôn trọng bản quyền?",
+                                    "sampleAnswer": "- Tôn trọng bản quyền giúp bảo vệ quyền lợi của tác giả.\n- Tránh vi phạm pháp luật."
+                        },
+                        {
+                                    "question": "Vì sao cần định dạng kí tự trong văn bản?",
+                                    "sampleAnswer": "- Giúp văn bản đẹp mắt, rõ ràng, dễ đọc và làm nổi bật những nội dung quan trọng."
+                        },
+                        {
+                                    "question": "Em hãy kể tên 4 thao tác có thể thực hiện khi soạn thảo văn bản.",
+                                    "sampleAnswer": "- Nhập nội dung văn bản.\n- Xóa kí tự hoặc từ.\n- Sao chép văn bản.\n- Định dạng văn bản."
+                        },
+                        {
+                                    "question": "Em hãy lấy một ví dụ về phần mềm trên máy tính mà em thường sử dụng để hỗ trợ việc học và nêu công dụng của các phần mềm đó.",
+                                    "sampleAnswer": "- Microsoft Word: Giúp em soạn thảo văn bản, viết bài tập và trình bày nội dung.\n- Microsoft PowerPoint: Giúp em tạo bài trình chiếu để giới thiệu và trình bày bài học.\n- Paint: Giúp em vẽ tranh, tô màu và chỉnh sửa hình ảnh.\n- Google Chrome: Giúp em truy cập Internet để tìm kiếm thông tin phục vụ học tập."
+                        },
+                        {
+                                    "question": "Khi tìm thấy một bài viết hay trên Internet, em có nên sao chép và nhận đó là bài viết của mình không? Vì sao?",
+                                    "sampleAnswer": "- Không nên.\n- Vì đó là hành vi không trung thực và không tôn trọng tác giả."
+                        },
+                        {
+                                    "question": "Kể tên 1 số định dạng ký tự trong văn bản",
+                                    "sampleAnswer": "- Là thay đổi như phông chữ, cỡ chữ, kiểu chữ, màu chữ..."
+                        },
+                        {
+                                    "question": "Em hãy nêu các bước thực hiện để lưu văn bản vào máy tính",
+                                    "sampleAnswer": "- Chọn File → Save hoặc Save As.\n- Chọn thư mục lưu.\n- Đặt tên tệp.\n- Nháy chọn Save."
+                        },
+                        {
+                                    "question": "Em hãy nêu 2 việc học tập mà em có thể thực hiện bằng máy tính?",
+                                    "sampleAnswer": "- Tìm hiểu kiến thức, tra cứu thông tin, hình ảnh để phục vụ bài học.\n- Thảo luận, làm bài tập nhóm qua các phần mềm như Zoom, Google Meet...\n- Làm bài trình chiếu, vẽ hình minh họa theo ý tưởng của mình."
+                        },
+                        {
+                                    "question": "Theo em, bản quyền nội dung thông tin là gì? Nội dung thông tin có thể được thể hiện dưới những dạng nào?",
+                                    "sampleAnswer": "- Bản quyền nội dung thông tin là quyền của tác giả (cá nhân hoặc tổ chức sở hữu) cho phép hoặc không cho phép người khác sử dụng nội dung thông tin của mình.\n- Nội dung thông tin có thể được thể hiện dưới dạng văn bản, hình ảnh, âm thanh hoặc đa phương tiện,..."
+                        },
+                        {
+                                    "question": "Em hãy điền ý nghĩa các nút lệnh ở vị trí số 1, 2, 3, 4 cho hình bên dưới\n(Vị trí 1: Phông chữ • Vị trí 2: Cỡ chữ • Vị trí 3: Kiểu chữ B/I/U • Vị trí 4: Màu chữ trên nhóm lệnh Font)",
+                                    "sampleAnswer": "- Vị trí số 1 dùng để: thay đổi phông chữ\n- Vị trí số 2 dùng để: thay đổi cỡ chữ\n- Vị trí số 3 dùng để: thay đổi kiểu chữ (đậm, nghiêng, gạch chân)\n- Vị trí số 4 dùng để: thay đổi màu chữ"
+                        },
+                        {
+                                    "question": "Để định dạng văn bản theo yêu cầu (như đổi màu chữ, phông chữ, kiểu chữ), em cần thực hiện thao tác đầu tiên là gì? Hãy nêu một ví dụ về việc định dạng văn bản được nhắc đến trong bài",
+                                    "sampleAnswer": "- Thao tác đầu tiên: Cần chọn (bôi đen) toàn bộ văn bản hoặc chọn phần văn bản muốn định dạng.\n- Ví dụ: Chọn toàn bộ văn bản, sau đó vào nhóm lệnh Font trên dải lệnh Home để định dạng chữ màu xanh, phông chữ Times New Roman, cỡ chữ 14..."
+                        }
+            ]
+};
+
+    let quizData = loadQuizData();
+    let userAnswers = {};
+    let flaggedQuestions = {};
+    let currentQuestionIndex = 0;
+    let isSubmitted = false;
+    let essayAnswers = {};
+    let fontScaleStep = 0;
+    let remainingSeconds = (quizData.durationMinutes || 60) * 60;
+    let timerInterval = null;
+    let draftData = null;
+
+    function loadQuizData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.mcq) && Array.isArray(parsed.essay)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Không đọc được dữ liệu lưu trữ, dùng đề mặc định.", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_QUIZ_DATA));
+    }
+
+    function saveQuizData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn("Không lưu được vào localStorage:", e);
+      }
+    }
+
+    function saveStudentName(name) {
+      try {
+        localStorage.setItem(STUDENT_NAME_KEY, name);
+      } catch (e) {}
+    }
+
+    function loadStudentName() {
+      try {
+        const saved = localStorage.getItem(STUDENT_NAME_KEY);
+        if (saved) {
+          const input = document.getElementById("studentNameInput");
+          if (input) input.value = saved;
+        }
+      } catch (e) {}
+    }
+
+    function enableTeacherMode(showToast = false) {
+      document.getElementById("teacherTopActions")?.classList.remove("hidden");
+      document.getElementById("teacherTopActions")?.classList.add("flex");
+      document.getElementById("teacherFooterActions")?.classList.remove("hidden");
+      document.getElementById("teacherFooterActions")?.classList.add("flex");
+      if (showToast) showToastMessage("🔓 Đã mở chế độ chỉnh sửa đề!");
+    }
+
+    function initApp() {
+      loadStudentName();
+      if (window.location.hash.includes("edit") || new URLSearchParams(window.location.search).get("edit") === "1") {
+        enableTeacherMode(false);
+      }
+      applyHeaderAndStats();
+      renderMcqSection();
+      renderEssaySection();
+      startTimer();
+    }
+
+    function applyHeaderAndStats() {
+      const badge = quizData.badge || "LUYỆN TẬP • TIN HỌC";
+      const title = quizData.title || "HKI lớp 5 KIM ĐỒNG";
+      const subtitle = quizData.subtitle || "Trung Tâm Tin học Long Vân";
+      const mcqCount = quizData.mcq.length;
+      const essayCount = quizData.essay.length;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      document.getElementById("badgeText").textContent = badge;
+      document.getElementById("mainTitle").textContent = title;
+      document.getElementById("subTitle").textContent = subtitle;
+      document.title = `${title} – Ôn tập Khoa học Trắc nghiệm & Tự luận`;
+
+      document.getElementById("statMcqCount").textContent = mcqCount;
+      document.getElementById("statEssayCount").textContent = essayCount;
+      document.getElementById("statProgressCount").textContent = `${answeredCount}/${mcqCount}`;
+      document.getElementById("subHeaderInfo").textContent = `${title} • Đã làm: ${answeredCount}/${mcqCount}`;
+      document.getElementById("mcqPointsBadge").textContent = `${mcqCount} câu • 10 điểm`;
+      document.getElementById("navAnsweredSummary").textContent = `${answeredCount}/${mcqCount} đã chọn`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      remainingSeconds = (Number(quizData.durationMinutes) || 60) * 60;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          submitMcqQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const h = Math.floor(remainingSeconds / 3600);
+      const m = Math.floor((remainingSeconds % 3600) / 60);
+      const s = remainingSeconds % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      const el = document.getElementById("timerDisplay");
+      if (el) el.textContent = `${pad(h)} : ${pad(m)} : ${pad(s)}`;
+    }
+
+    function adjustFontSize(delta) {
+      fontScaleStep = Math.max(-2, Math.min(4, fontScaleStep + delta));
+      const container = document.getElementById("mcqQuestionsContainer");
+      if (container) {
+        container.style.fontSize = `${100 + fontScaleStep * 8}%`;
+      }
+      showToastMessage(fontScaleStep === 0 ? "🔤 Cỡ chữ mặc định" : `🔤 Cỡ chữ: ${100 + fontScaleStep * 8}%`);
+    }
+
+    function flagCurrentQuestion() {
+      const idx = currentQuestionIndex;
+      if (flaggedQuestions[idx]) {
+        delete flaggedQuestions[idx];
+        showToastMessage(`Bỏ đánh dấu Câu ${idx + 1}`);
+      } else {
+        flaggedQuestions[idx] = true;
+        showToastMessage(`⚑ Đã đánh dấu Câu ${idx + 1}`);
+      }
+      renderQuestionNavGrid();
+      updateQuestionFlagBadges();
+    }
+
+    function updateQuestionFlagBadges() {
+      quizData.mcq.forEach((_, idx) => {
+        const badge = document.getElementById(`flagBadge_${idx}`);
+        if (badge) {
+          if (flaggedQuestions[idx]) badge.classList.remove("hidden");
+          else badge.classList.add("hidden");
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      const mcqSection = document.getElementById("mcqSection");
+      const essaySection = document.getElementById("essaySection");
+      const tabMcqBtn = document.getElementById("tabMcqBtn");
+      const tabEssayBtn = document.getElementById("tabEssayBtn");
+
+      if (tab === "mcq") {
+        mcqSection.classList.remove("hidden");
+        essaySection.classList.add("hidden");
+        tabMcqBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm bg-blue-600 text-white";
+        tabEssayBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50";
+      } else {
+        mcqSection.classList.add("hidden");
+        essaySection.classList.remove("hidden");
+        tabEssayBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm bg-blue-600 text-white";
+        tabMcqBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white text-slate-700 border border-slate-200 hover:bg-slate-50";
+      }
+    }
+
+    function renderMcqSection() {
+      const container = document.getElementById("mcqQuestionsContainer");
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      container.innerHTML = "";
+
+      quizData.mcq.forEach((item, qIdx) => {
+        const card = document.createElement("div");
+        card.id = `mcqCard_${qIdx}`;
+        card.onmouseenter = () => { currentQuestionIndex = qIdx; };
+        card.onclick = () => { currentQuestionIndex = qIdx; };
+        card.className = "bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-sm transition-all";
+
+        const optionsHtml = (item.options || []).map((optText, oIdx) => {
+          const letter = letters[oIdx] || String(oIdx + 1);
+          return `
+            <div
+              id="opt_${qIdx}_${oIdx}"
+              onclick="selectMcqOption(${qIdx}, ${oIdx})"
+              class="option-pill flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-700"
+            >
+              <span id="optBadge_${qIdx}_${oIdx}" class="w-7 h-7 rounded-full border border-slate-300 bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
+                ${letter}
+              </span>
+              <span class="flex-1 leading-snug">${escapeHtml(optText)}</span>
+              <span id="optMark_${qIdx}_${oIdx}" class="text-sm font-bold hidden"></span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-3.5">
+            <div class="flex items-start gap-2.5">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-xs shrink-0 border border-blue-100">
+                Câu ${qIdx + 1}
+              </span>
+              <h3 class="font-bold text-slate-800 text-[15px] leading-snug">${escapeHtml(item.question)}</h3>
+            </div>
+            <span id="flagBadge_${qIdx}" class="${flaggedQuestions[qIdx] ? "" : "hidden"} inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold shrink-0">
+              ⚑ Đánh dấu
+            </span>
+          </div>
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+          <div id="mcqFeedback_${qIdx}" class="hidden mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      renderQuestionNavGrid();
+      applyHeaderAndStats();
+    }
+
+    function renderQuestionNavGrid() {
+      const grid = document.getElementById("questionNavGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      quizData.mcq.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.onclick = () => scrollToQuestion(idx);
+
+        let cls = "nav-grid-btn h-9 rounded-lg text-xs font-bold flex items-center justify-center border ";
+        const isAnswered = userAnswers[idx] !== undefined;
+        const isFlagged = !!flaggedQuestions[idx];
+
+        if (isSubmitted) {
+          const isCorrect = isAnswered && Number(userAnswers[idx]) === Number(item.answer);
+          if (isCorrect) {
+            cls += "bg-emerald-600 text-white border-emerald-600";
+          } else if (isAnswered) {
+            cls += "bg-red-500 text-white border-red-500";
+          } else {
+            cls += "bg-slate-100 text-slate-500 border-slate-200";
+          }
+        } else {
+          if (isFlagged) {
+            cls += "bg-amber-500 text-white border-amber-500 ring-2 ring-amber-200";
+          } else if (isAnswered) {
+            cls += "bg-blue-600 text-white border-blue-600";
+          } else {
+            cls += "bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50/50";
+          }
+        }
+
+        btn.className = cls;
+        grid.appendChild(btn);
+      });
+    }
+
+    function scrollToQuestion(idx) {
+      currentQuestionIndex = idx;
+      const el = document.getElementById(`mcqCard_${idx}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("ring-2", "ring-blue-400");
+        setTimeout(() => el.classList.remove("ring-2", "ring-blue-400"), 900);
+      }
+    }
+
+    function selectMcqOption(qIdx, oIdx) {
+      if (isSubmitted) return;
+      currentQuestionIndex = qIdx;
+      userAnswers[qIdx] = oIdx;
+
+      const optionsCount = (quizData.mcq[qIdx].options || []).length;
+      for (let i = 0; i < optionsCount; i++) {
+        const pill = document.getElementById(`opt_${qIdx}_${i}`);
+        const badge = document.getElementById(`optBadge_${qIdx}_${i}`);
+        if (!pill || !badge) continue;
+        if (i === oIdx) {
+          pill.classList.add("selected");
+          badge.className = "w-7 h-7 rounded-full bg-blue-600 text-white border border-blue-600 font-bold text-xs flex items-center justify-center shrink-0";
+        } else {
+          pill.classList.remove("selected");
+          badge.className = "w-7 h-7 rounded-full border border-slate-300 bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0";
+        }
+      }
+
+      applyHeaderAndStats();
+      renderQuestionNavGrid();
+    }
+
+    function submitMcqQuiz(autoByTimer = false) {
+      if (isSubmitted) return;
+      const total = quizData.mcq.length;
+      if (total === 0) return;
+
+      const answeredCount = Object.keys(userAnswers).length;
+      if (!autoByTimer && answeredCount < total) {
+        const ok = confirm(`Em mới chọn ${answeredCount}/${total} câu trắc nghiệm. Em có chắc muốn nộp bài ngay không?`);
+        if (!ok) return;
+      }
+
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      let correctCount = 0;
+      const letters = ["A", "B", "C", "D", "E", "F"];
+
+      quizData.mcq.forEach((item, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        const correctIdx = Number(item.answer);
+        const optionsCount = (item.options || []).length;
+
+        for (let i = 0; i < optionsCount; i++) {
+          const pill = document.getElementById(`opt_${qIdx}_${i}`);
+          const mark = document.getElementById(`optMark_${qIdx}_${i}`);
+          if (!pill) continue;
+          pill.classList.remove("selected");
+          pill.classList.add("locked");
+
+          if (i === correctIdx) {
+            pill.classList.add("correct");
+            if (mark) {
+              mark.textContent = "✓ Đúng";
+              mark.className = "text-xs font-extrabold text-emerald-700";
+            }
+          } else if (chosen !== undefined && Number(chosen) === i) {
+            pill.classList.add("wrong");
+            if (mark) {
+              mark.textContent = "✗ Chọn sai";
+              mark.className = "text-xs font-extrabold text-red-700";
+            }
+          }
+        }
+
+        const isRight = chosen !== undefined && Number(chosen) === correctIdx;
+        if (isRight) correctCount++;
+
+        const fb = document.getElementById(`mcqFeedback_${qIdx}`);
+        if (fb) {
+          fb.classList.remove("hidden");
+          const correctLetter = letters[correctIdx] || "";
+          const expText = item.explanation || `Đáp án đúng là ${correctLetter}.`;
+          if (isRight) {
+            fb.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900";
+            fb.innerHTML = `<strong>✅ Chính xác!</strong> ${escapeHtml(expText)}`;
+          } else {
+            const chosenText = chosen !== undefined ? `Em chọn <strong>${letters[chosen]}</strong>.` : "Em chưa chọn đáp án.";
+            fb.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900";
+            fb.innerHTML = `<strong>❌ Chưa chính xác.</strong> ${chosenText} Đáp án đúng là <strong>${correctLetter}</strong>. ${escapeHtml(expText)}`;
+          }
+        }
+      });
+
+      const score = ((correctCount / total) * 10).toFixed(2).replace(/\.00$/, "");
+      const studentName = document.getElementById("studentNameInput")?.value.trim();
+      const namePrefix = studentName ? `${studentName} – ` : "";
+
+      document.getElementById("resultScoreTitle").textContent = `${namePrefix}Điểm của em: ${score} / 10 điểm`;
+      let comment = "Cố gắng thêm nhé, hãy xem lại lời giải từng câu để nhớ bài lâu hơn!";
+      const ratio = correctCount / total;
+      if (ratio >= 0.9) comment = "Xuất sắc tuyệt đối! Kiến thức Tin học của em rất vững!";
+      else if (ratio >= 0.75) comment = "Làm bài rất tốt! Chỉ cần lưu ý thêm vài chi tiết nhỏ là đạt điểm tối đa.";
+      else if (ratio >= 0.5) comment = "Khá ổn! Em hãy ôn lại những câu tô đỏ để củng cố thêm nhé.";
+
+      document.getElementById("resultFeedbackText").textContent =
+        `Em trả lời đúng ${correctCount}/${total} câu trắc nghiệm. ${comment}`;
+      document.getElementById("resultSummaryBox").classList.remove("hidden");
+
+      document.getElementById("statProgressCount").textContent = `${correctCount}/${total}`;
+      document.getElementById("statProgressLabel").textContent = "Số câu đúng";
+      document.getElementById("subHeaderInfo").textContent = `${quizData.title} • Đúng: ${correctCount}/${total} (${score} điểm)`;
+
+      document.getElementById("submitMcqBtn").classList.add("hidden");
+      document.getElementById("topSubmitBtn").classList.add("hidden");
+      document.getElementById("resetMcqBottomBtn").classList.remove("hidden");
+
+      renderQuestionNavGrid();
+      document.getElementById("resultSummaryBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetMcqQuiz() {
+      userAnswers = {};
+      flaggedQuestions = {};
+      isSubmitted = false;
+
+      document.getElementById("resultSummaryBox").classList.add("hidden");
+      document.getElementById("submitMcqBtn").classList.remove("hidden");
+      document.getElementById("topSubmitBtn").classList.remove("hidden");
+      document.getElementById("resetMcqBottomBtn").classList.add("hidden");
+      document.getElementById("statProgressLabel").textContent = "Đã trả lời";
+
+      renderMcqSection();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderEssaySection() {
+      const container = document.getElementById("essayQuestionsContainer");
+      container.innerHTML = "";
+
+      quizData.essay.forEach((item, eIdx) => {
+        const block = document.createElement("div");
+        block.className = "p-5 sm:p-6 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-4";
+
+        const savedText = essayAnswers[eIdx] || "";
+        block.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-sky-600 text-white font-extrabold text-xs sm:text-sm shrink-0">
+              Câu ${eIdx + 1}
+            </span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed pt-0.5 whitespace-pre-line">
+              ${escapeHtml(item.question)}
+            </h3>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1.5">Bài làm của em:</label>
+            <textarea
+              rows="4"
+              placeholder="Gõ câu trả lời của em tại đây..."
+              oninput="essayAnswers[${eIdx}] = this.value"
+              class="w-full p-3.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition"
+            >${escapeHtml(savedText)}</textarea>
+          </div>
+
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <button
+              onclick="toggleSingleEssayAnswer(${eIdx})"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 shadow-2xs transition"
+            >
+              <span>💡</span>
+              <span id="essayBtnLabel_${eIdx}">Xem gợi ý đáp án</span>
+            </button>
+          </div>
+
+          <div id="essaySampleBox_${eIdx}" class="hidden p-4 rounded-xl bg-emerald-50/90 border border-emerald-200 text-slate-700 text-xs sm:text-sm leading-relaxed animate-fade-in">
+            <div class="font-extrabold text-emerald-800 mb-1">📌 Gợi ý đáp án / Ý chính cần đạt:</div>
+            <div class="whitespace-pre-line">${escapeHtml(item.sampleAnswer)}</div>
+          </div>
+        `;
+
+        container.appendChild(block);
+      });
+    }
+
+    function toggleSingleEssayAnswer(eIdx) {
+      const box = document.getElementById(`essaySampleBox_${eIdx}`);
+      const label = document.getElementById(`essayBtnLabel_${eIdx}`);
+      if (!box || !label) return;
+      const isHidden = box.classList.contains("hidden");
+      if (isHidden) {
+        box.classList.remove("hidden");
+        label.textContent = "Ẩn gợi ý đáp án";
+      } else {
+        box.classList.add("hidden");
+        label.textContent = "Xem gợi ý đáp án";
+      }
+    }
+
+    let allEssayShown = false;
+    function toggleAllEssayAnswers() {
+      allEssayShown = !allEssayShown;
+      quizData.essay.forEach((_, idx) => {
+        const box = document.getElementById(`essaySampleBox_${idx}`);
+        const label = document.getElementById(`essayBtnLabel_${idx}`);
+        if (box && label) {
+          if (allEssayShown) {
+            box.classList.remove("hidden");
+            label.textContent = "Ẩn gợi ý đáp án";
+          } else {
+            box.classList.add("hidden");
+            label.textContent = "Xem gợi ý đáp án";
+          }
+        }
+      });
+      document.getElementById("toggleAllEssayText").textContent =
+        allEssayShown ? "Ẩn tất cả đáp án mẫu" : "Xem tất cả đáp án mẫu";
+    }
+
+    function openEditorModal() {
+      draftData = JSON.parse(JSON.stringify(quizData));
+      document.getElementById("editBadgeInput").value = draftData.badge || "";
+      document.getElementById("editTitleInput").value = draftData.title || "";
+      document.getElementById("editSubtitleInput").value = draftData.subtitle || "";
+      document.getElementById("editDurationInput").value = draftData.durationMinutes || 60;
+
+      switchModalMode("visual");
+      renderVisualEditor();
+
+      const modal = document.getElementById("editorModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeEditorModal() {
+      const modal = document.getElementById("editorModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      draftData = null;
+    }
+
+    function switchModalMode(mode) {
+      const visualBtn = document.getElementById("modalTabVisualBtn");
+      const jsonBtn = document.getElementById("modalTabJsonBtn");
+      const visualCont = document.getElementById("visualEditorContainer");
+      const jsonCont = document.getElementById("jsonEditorContainer");
+      document.getElementById("jsonErrorMsg").classList.add("hidden");
+
+      if (mode === "visual") {
+        visualBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition";
+        jsonBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        visualCont.classList.remove("hidden");
+        jsonCont.classList.add("hidden");
+        renderVisualEditor();
+      } else {
+        syncMetaFromInputsToDraft();
+        jsonBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition";
+        visualBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        visualCont.classList.add("hidden");
+        jsonCont.classList.remove("hidden");
+        document.getElementById("jsonTextarea").value = JSON.stringify(draftData, null, 2);
+      }
+    }
+
+    function syncMetaFromInputsToDraft() {
+      if (!draftData) return;
+      draftData.badge = document.getElementById("editBadgeInput").value.trim() || "LUYỆN TẬP • TIN HỌC";
+      draftData.title = document.getElementById("editTitleInput").value.trim() || "HKI lớp 5 KIM ĐỒNG";
+      draftData.subtitle = document.getElementById("editSubtitleInput").value.trim() || "Trung Tâm Tin học Long Vân";
+      const dur = parseInt(document.getElementById("editDurationInput").value, 10);
+      draftData.durationMinutes = (!isNaN(dur) && dur > 0) ? dur : 60;
+    }
+
+    function renderVisualEditor() {
+      if (!draftData) return;
+      const mcqListEl = document.getElementById("visualMcqList");
+      const essayListEl = document.getElementById("visualEssayList");
+      const letters = ["A", "B", "C", "D"];
+
+      mcqListEl.innerHTML = "";
+      draftData.mcq.forEach((item, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3";
+        const opts = item.options || ["", "", "", ""];
+
+        wrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-blue-700 uppercase">Câu trắc nghiệm ${idx + 1}</span>
+            <button onclick="removeVisualMcqItem(${idx})" class="text-xs font-bold text-red-600 hover:text-red-700 px-2 py-1 rounded hover:bg-red-50">
+              🗑️ Xóa câu
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nội dung câu hỏi:</label>
+            <input type="text" value="${escapeAttr(item.question)}" oninput="draftData.mcq[${idx}].question = this.value"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${[0, 1, 2, 3].map(o => `
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Đáp án ${letters[o]}:</label>
+                <input type="text" value="${escapeAttr(opts[o] || "")}" oninput="draftData.mcq[${idx}].options[${o}] = this.value"
+                  class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+            `).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Đáp án đúng:</label>
+              <select onchange="draftData.mcq[${idx}].answer = Number(this.value)"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-emerald-700 focus:outline-none focus:border-blue-500">
+                <option value="0" ${Number(item.answer) === 0 ? "selected" : ""}>Đáp án A</option>
+                <option value="1" ${Number(item.answer) === 1 ? "selected" : ""}>Đáp án B</option>
+                <option value="2" ${Number(item.answer) === 2 ? "selected" : ""}>Đáp án C</option>
+                <option value="3" ${Number(item.answer) === 3 ? "selected" : ""}>Đáp án D</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Giải thích ngắn gọn:</label>
+              <input type="text" value="${escapeAttr(item.explanation || "")}" oninput="draftData.mcq[${idx}].explanation = this.value"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-blue-500" />
+            </div>
+          </div>
+        `;
+        mcqListEl.appendChild(wrap);
+      });
+
+      essayListEl.innerHTML = "";
+      draftData.essay.forEach((item, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3";
+        wrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-sky-700 uppercase">Câu tự luận ${idx + 1}</span>
+            <button onclick="removeVisualEssayItem(${idx})" class="text-xs font-bold text-red-600 hover:text-red-700 px-2 py-1 rounded hover:bg-red-50">
+              🗑️ Xóa câu
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Đề bài tự luận:</label>
+            <textarea rows="2" oninput="draftData.essay[${idx}].question = this.value"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-sky-500">${escapeHtml(item.question)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Gợi ý đáp án mẫu:</label>
+            <textarea rows="3" oninput="draftData.essay[${idx}].sampleAnswer = this.value"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-sky-500">${escapeHtml(item.sampleAnswer)}</textarea>
+          </div>
+        `;
+        essayListEl.appendChild(wrap);
+      });
+    }
+
+    function addVisualMcqItem() {
+      if (!draftData) return;
+      draftData.mcq.push({
+        question: "Câu hỏi mới...",
+        options: ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+        answer: 0,
+        explanation: "Giải thích đáp án đúng."
+      });
+      renderVisualEditor();
+    }
+
+    function removeVisualMcqItem(idx) {
+      if (!draftData) return;
+      draftData.mcq.splice(idx, 1);
+      renderVisualEditor();
+    }
+
+    function addVisualEssayItem() {
+      if (!draftData) return;
+      draftData.essay.push({
+        question: "Câu hỏi tự luận mới...",
+        sampleAnswer: "Gợi ý đáp án mẫu..."
+      });
+      renderVisualEditor();
+    }
+
+    function removeVisualEssayItem(idx) {
+      if (!draftData) return;
+      draftData.essay.splice(idx, 1);
+      renderVisualEditor();
+    }
+
+    function copyJsonToClipboard() {
+      syncMetaFromInputsToDraft();
+      const text = JSON.stringify(draftData, null, 2);
+      navigator.clipboard?.writeText(text).then(() => {
+        showToastMessage("📋 Đã sao chép JSON vào bộ nhớ tạm!");
+      }).catch(() => {
+        const ta = document.getElementById("jsonTextarea");
+        ta.value = text;
+        ta.select();
+        document.execCommand("copy");
+        showToastMessage("📋 Đã sao chép JSON!");
+      });
+    }
+
+    function saveEditorChanges() {
+      const isJsonMode = !document.getElementById("jsonEditorContainer").classList.contains("hidden");
+      if (isJsonMode) {
+        const rawText = document.getElementById("jsonTextarea").value.trim();
+        const errEl = document.getElementById("jsonErrorMsg");
+        try {
+          const parsed = JSON.parse(rawText);
+          if (!parsed || !Array.isArray(parsed.mcq) || !Array.isArray(parsed.essay)) {
+            throw new Error("JSON cần có đủ 2 mảng 'mcq' và 'essay'.");
+          }
+          errEl.classList.add("hidden");
+          draftData = parsed;
+        } catch (err) {
+          errEl.textContent = "❌ Lỗi cú pháp JSON: " + err.message;
+          errEl.classList.remove("hidden");
+          return;
+        }
+      } else {
+        syncMetaFromInputsToDraft();
+      }
+
+      quizData = JSON.parse(JSON.stringify(draftData));
+      saveQuizData(quizData);
+      closeEditorModal();
+
+      userAnswers = {};
+      flaggedQuestions = {};
+      essayAnswers = {};
+      isSubmitted = false;
+      document.getElementById("resultSummaryBox").classList.add("hidden");
+      document.getElementById("submitMcqBtn").classList.remove("hidden");
+      document.getElementById("topSubmitBtn").classList.remove("hidden");
+      document.getElementById("resetMcqBottomBtn").classList.add("hidden");
+      document.getElementById("statProgressLabel").textContent = "Đã trả lời";
+
+      applyHeaderAndStats();
+      renderMcqSection();
+      renderEssaySection();
+      startTimer();
+      showToastMessage("✅ Đã cập nhật bộ đề mới thành công!");
+    }
+
+    function exportStandaloneHtml() {
+      syncMetaFromInputsToDraft();
+      const dataToExport = draftData ? draftData : quizData;
+      const serialized = JSON.stringify(dataToExport, null, 2).replace(/<\/script>/gi, "<\\/script>");
+
+      let htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const regex = /(const DEFAULT_QUIZ_DATA = )[\s\S]*?(;\s*let quizData = loadQuizData\(\);)/;
+      if (regex.test(htmlSource)) {
+        htmlSource = htmlSource.replace(regex, `$1${serialized}$2`);
+      }
+
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToastMessage("⬇️ Đã tải file index.html hoàn chỉnh!");
+    }
+
+    function resetSavedBank() {
+      if (!confirm("Khôi phục lại toàn bộ câu hỏi gốc ban đầu?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      quizData = JSON.parse(JSON.stringify(DEFAULT_QUIZ_DATA));
+      userAnswers = {};
+      flaggedQuestions = {};
+      essayAnswers = {};
+      isSubmitted = false;
+      document.getElementById("resultSummaryBox").classList.add("hidden");
+      document.getElementById("submitMcqBtn").classList.remove("hidden");
+      document.getElementById("topSubmitBtn").classList.remove("hidden");
+      document.getElementById("resetMcqBottomBtn").classList.add("hidden");
+      document.getElementById("statProgressLabel").textContent = "Đã trả lời";
+      applyHeaderAndStats();
+      renderMcqSection();
+      renderEssaySection();
+      startTimer();
+      showToastMessage("♻️ Đã khôi phục bộ đề gốc!");
+    }
+
+    let toastTimeout = null;
+    function showToastMessage(msg) {
+      const toast = document.getElementById("toastMessage");
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
