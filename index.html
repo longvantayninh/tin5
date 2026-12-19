@@ -299,13 +299,13 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Phần 2. Tự luận</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            Em hãy nhập câu trả lời của mình vào khung bên dưới, sau đó bấm <strong>"Xem gợi ý đáp án"</strong> để tự đối chiếu nhé!
+          <p id="essayInstructionText" class="text-xs sm:text-sm text-slate-500 mt-1">
+            Em hãy nhập câu trả lời của mình vào khung bên dưới. Gợi ý đáp án tự luận sẽ tự động mở sau khi em bấm <strong>"Nộp bài"</strong> (hoặc hết giờ tự động nộp).
           </p>
         </div>
-        <button id="toggleAllEssayBtn" onclick="toggleAllEssayAnswers()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 transition shrink-0">
-          <span>💡</span>
-          <span id="toggleAllEssayText">Xem tất cả đáp án mẫu</span>
+        <button id="toggleAllEssayBtn" onclick="toggleAllEssayAnswers()" disabled class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs sm:text-sm border border-slate-200 transition shrink-0 cursor-not-allowed opacity-70" title="Chỉ mở sau khi nộp bài">
+          <span>🔒</span>
+          <span id="toggleAllEssayText">Đáp án mẫu (sau khi nộp bài)</span>
         </button>
       </div>
 
@@ -1209,6 +1209,7 @@
       document.getElementById("resetMcqBottomBtn").classList.remove("hidden");
 
       renderQuestionNavGrid();
+      syncEssayAnswersLockState(true);
       document.getElementById("resultSummaryBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
@@ -1224,6 +1225,7 @@
       document.getElementById("statProgressLabel").textContent = "Đã trả lời";
 
       renderMcqSection();
+      syncEssayAnswersLockState(false);
       startTimer();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1267,11 +1269,14 @@
 
           <div class="flex items-center justify-between flex-wrap gap-2">
             <button
+              id="essayToggleBtn_${eIdx}"
               onclick="toggleSingleEssayAnswer(${eIdx})"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 shadow-2xs transition"
+              ${isSubmitted ? "" : "disabled"}
+              class="${isSubmitted ? "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 shadow-2xs transition" : "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs sm:text-sm border border-slate-200 cursor-not-allowed opacity-70 transition"}"
+              title="${isSubmitted ? "Xem hoặc ẩn gợi ý đáp án" : "Chỉ mở sau khi nộp bài"}"
             >
-              <span>💡</span>
-              <span id="essayBtnLabel_${eIdx}">Xem gợi ý đáp án</span>
+              <span>${isSubmitted ? "💡" : "🔒"}</span>
+              <span id="essayBtnLabel_${eIdx}">${isSubmitted ? "Xem gợi ý đáp án" : "Gợi ý đáp án (sau khi nộp bài)"}</span>
             </button>
           </div>
 
@@ -1285,7 +1290,67 @@
       });
     }
 
+    function syncEssayAnswersLockState(unlocked) {
+      const allBtn = document.getElementById("toggleAllEssayBtn");
+      const allText = document.getElementById("toggleAllEssayText");
+      const inst = document.getElementById("essayInstructionText");
+
+      if (allBtn && allText) {
+        if (unlocked) {
+          allBtn.disabled = false;
+          allBtn.className = "self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 transition shrink-0";
+          allBtn.title = "Xem hoặc ẩn tất cả đáp án mẫu";
+          allBtn.firstElementChild.textContent = "💡";
+          allEssayShown = true;
+          allText.textContent = "Ẩn tất cả đáp án mẫu";
+        } else {
+          allBtn.disabled = true;
+          allBtn.className = "self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs sm:text-sm border border-slate-200 transition shrink-0 cursor-not-allowed opacity-70";
+          allBtn.title = "Chỉ mở sau khi nộp bài";
+          allBtn.firstElementChild.textContent = "🔒";
+          allEssayShown = false;
+          allText.textContent = "Đáp án mẫu (sau khi nộp bài)";
+        }
+      }
+
+      if (inst) {
+        inst.innerHTML = unlocked
+          ? 'Bài đã nộp! Em có thể bấm <strong>"Xem gợi ý đáp án"</strong> để tự đối chiếu câu trả lời của mình nhé.'
+          : 'Em hãy nhập câu trả lời của mình vào khung bên dưới. Gợi ý đáp án tự luận sẽ tự động mở sau khi em bấm <strong>"Nộp bài"</strong> (hoặc hết giờ tự động nộp).';
+      }
+
+      quizData.essay.forEach((_, idx) => {
+        const box = document.getElementById(`essaySampleBox_${idx}`);
+        const btn = document.getElementById(`essayToggleBtn_${idx}`);
+        const label = document.getElementById(`essayBtnLabel_${idx}`);
+
+        if (box) {
+          if (unlocked) box.classList.remove("hidden");
+          else box.classList.add("hidden");
+        }
+        if (btn && label) {
+          if (unlocked) {
+            btn.disabled = false;
+            btn.className = "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-700 font-bold text-xs sm:text-sm border border-sky-200 shadow-2xs transition";
+            btn.title = "Xem hoặc ẩn gợi ý đáp án";
+            btn.firstElementChild.textContent = "💡";
+            label.textContent = "Ẩn gợi ý đáp án";
+          } else {
+            btn.disabled = true;
+            btn.className = "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs sm:text-sm border border-slate-200 cursor-not-allowed opacity-70 transition";
+            btn.title = "Chỉ mở sau khi nộp bài";
+            btn.firstElementChild.textContent = "🔒";
+            label.textContent = "Gợi ý đáp án (sau khi nộp bài)";
+          }
+        }
+      });
+    }
+
     function toggleSingleEssayAnswer(eIdx) {
+      if (!isSubmitted) {
+        showToastMessage("🔒 Gợi ý đáp án chỉ mở sau khi nộp bài!");
+        return;
+      }
       const box = document.getElementById(`essaySampleBox_${eIdx}`);
       const label = document.getElementById(`essayBtnLabel_${eIdx}`);
       if (!box || !label) return;
@@ -1301,6 +1366,10 @@
 
     let allEssayShown = false;
     function toggleAllEssayAnswers() {
+      if (!isSubmitted) {
+        showToastMessage("🔒 Gợi ý đáp án chỉ mở sau khi nộp bài!");
+        return;
+      }
       allEssayShown = !allEssayShown;
       quizData.essay.forEach((_, idx) => {
         const box = document.getElementById(`essaySampleBox_${idx}`);
@@ -1547,6 +1616,7 @@
       applyHeaderAndStats();
       renderMcqSection();
       renderEssaySection();
+      syncEssayAnswersLockState(false);
       startTimer();
       showToastMessage("✅ Đã cập nhật bộ đề mới thành công!");
     }
@@ -1590,6 +1660,7 @@
       applyHeaderAndStats();
       renderMcqSection();
       renderEssaySection();
+      syncEssayAnswersLockState(false);
       startTimer();
       showToastMessage("♻️ Đã khôi phục bộ đề gốc!");
     }
